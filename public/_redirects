@@ -1,6 +1,0 @@
-# Next.js App Router - No SPA redirects needed
-# Next.js handles routing automatically via middleware and file-based routing
-# This file can be used for custom redirects if needed in the future
-
-# Example custom redirects (currently none needed):
-# /old-path /new-path 301

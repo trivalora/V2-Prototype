@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suppl.me — Magnesium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Geist', 'ui-sans-serif', 'system-ui'],
+              mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+              serif: ['"Instrument Serif"', 'ui-serif', 'serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html, body, #root { height: 100%; margin: 0; }
+      body {
+        font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        background: var(--bg, #f7f5f0);
+        color: var(--ink, #1a2420);
+      }
+      ::selection { background: #d8e3d0; color: #1a2e1e; }
+      .num { font-variant-numeric: tabular-nums; }
+      .hairline { border-color: rgba(26, 36, 32, 0.08); }
+      .hairline-strong { border-color: rgba(26, 36, 32, 0.14); }
+      .btn-press { transition: transform 120ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease; }
+      .btn-press:active { transform: translateY(1px); }
+      .ring-focus:focus-visible { outline: 2px solid var(--accent, #5a7a5b); outline-offset: 2px; }
+      @keyframes spinSlow { to { transform: rotate(360deg); } }
+      .spin-slow { animation: spinSlow 22s linear infinite; }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-6px) rotate(0.4deg); }
+      }
+      .float-slow { animation: floatSlow 7s ease-in-out infinite; }
+      @keyframes fadeMol { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+      .fade-mol { animation: fadeMol 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none;} }
+      .fade-up { animation: fadeUp 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+      /* scrollbar */
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: rgba(26,36,32,0.15); border-radius: 999px; }
+    </style>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="agentation-root"></div>
+    <script type="text/babel" src="src/data.jsx"></script>
+    <script type="text/babel" src="src/atoms.jsx"></script>
+    <script type="text/babel" src="src/molecules.jsx"></script>
+    <script type="text/babel" src="src/product_card.jsx"></script>
+    <script type="text/babel" src="src/buy_sheet.jsx"></script>
+    <script type="text/babel" src="src/hero.jsx"></script>
+    <script type="text/babel" src="src/tweaks.jsx"></script>
+    <script type="text/babel" src="src/app.jsx"></script>
+
+    <!-- UnicornStudio: ESM mount function exposed to Babel scripts via window -->
+    <script type="module">
+      const [{ UnicornScene }, React, { createRoot }] = await Promise.all([
+        import('https://esm.sh/unicornstudio-react@2.1.4-1?deps=react@18.3.1,react-dom@18.3.1'),
+        import('https://esm.sh/react@18.3.1'),
+        import('https://esm.sh/react-dom@18.3.1/client'),
+      ]);
+      window.__unicornMount = (el) => {
+        if (!el || el._unicornMounted) return;
+        el._unicornMounted = true;
+        createRoot(el).render(
+          React.createElement(UnicornScene, {
+            projectId: '0wfPkD6gMqTeraqK5VN9',
+            width: '1440px',
+            height: '900px',
+            scale: 1,
+            dpi: 1.5,
+            sdkUrl: 'https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@2.1.9/dist/unicornStudio.umd.js',
+          })
+        );
+      };
+      window.dispatchEvent(new CustomEvent('unicorn-ready'));
+    </script>
+
+    <!-- Agentation: visual feedback overlay for AI coding agents. Dev-only. -->
+    <script type="module">
+      const isDev =
+        location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' ||
+        location.hostname.endsWith('.local');
+      if (isDev) {
+        const [{ Agentation }, React, { createRoot }] = await Promise.all([
+          import('https://esm.sh/agentation@3.0.2?deps=react@18.3.1,react-dom@18.3.1'),
+          import('https://esm.sh/react@18.3.1'),
+          import('https://esm.sh/react-dom@18.3.1/client'),
+        ]);
+        createRoot(document.getElementById('agentation-root'))
+          .render(React.createElement(Agentation));
+      }
+    </script>
+  </body>
+</html>
